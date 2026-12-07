@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HODU PHOTOGRAPHY</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#000} body{margin:0;background:var(--bg);color:#fff;font-family:Arial,'Apple SD Gothic Neo',sans-serif;transition:background-color .85s ease} button{font:inherit;color:inherit;cursor:pointer} button:focus-visible{outline:2px solid white;outline-offset:5px} [hidden]{display:none!important} header{position:fixed;top:0;left:0;width:100%;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;z-index:10;font-size:13px} header small{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;opacity:.7} header button,.plain{background:none;border:0;padding:5px} .stage{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:75px 0 85px} .home-grid{display:flex;gap:10px;width:min(80%,1300px);height:62vh} .panel{flex:1;min-width:0;position:relative;overflow:hidden;border:0;padding:0;text-align:left;transition:flex .85s cubic-bezier(.22,1,.36,1),opacity .5s} .panel img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 1s cubic-bezier(.22,1,.36,1)} .panel:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 45%);pointer-events:none} .label{position:absolute;z-index:1;left:14px}.label{bottom:15px;white-space:nowrap}.label strong{display:block;font-size:22px}.label small{letter-spacing:2px;font-size:11px}.guide{font-size:11px;letter-spacing:2px;opacity:.65;margin:28px 0 0}
+@media(hover:hover){.home-grid:hover .panel{flex:.8;opacity:.6}.home-grid .panel:hover{flex:3;opacity:1}.panel:hover img{transform:scale(1.06)}}
+.bottom{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:32px}.detail-layout{width:min(84%,1450px);display:grid;grid-template-columns:minmax(0,7fr) minmax(210px,3fr);gap:clamp(26px,5vw,90px);align-items:center}.info{font-size:10pt;color:white;line-height:1.85}.info h1{font-size:18px;line-height:1.25;margin:12px 0 28px;overflow-wrap:anywhere}.eyebrow,.info dt{font-size:10px;letter-spacing:2px;opacity:.75}.info dl{margin:0}.info dd{margin:2px 0 18px}dialog{padding:0;border:0;background:#111;color:white;max-width:none;max-height:none;width:100%;height:100%;margin:0}dialog::backdrop{background:#111}.notice{font-size:12px;opacity:.7;text-align:center}
+@media(max-width:700px){header{padding:14px}header .site-brand,header #backHome,header #contact{letter-spacing:1px}.home-grid{flex-direction:column;width:90%;height:70svh}.panel{min-height:60px}.label strong{font-size:18px}.detail-layout{grid-template-columns:1fr;gap:28px;width:88%}.stage{padding-top:70px}.info h1{margin-bottom:20px}}
+@media(max-width:700px),(pointer:coarse){body{transition:none}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+
+
+
+
+
+
+
+
+header .site-brand{text-align:center;opacity:1}
+.site-brand,#backHome,#contact{font-size:10px}
+.site-brand,#backHome,#contact{letter-spacing:2px}
+.site-brand b,#backHome,#contact{font-weight:800}
+.site-brand span:not(:empty)::before{content:' · '}
+.panel .label{right:8px;white-space:normal}
+.panel .label strong{font-size:24px;font-weight:800}
+@media(min-width:701px) and (max-width:1100px){.panel .label strong{font-size:clamp(17px,2.6vw,24px)}.panel .label{left:8px}}
+@media(max-width:400px){.site-brand span{display:block;margin-top:3px}.site-brand span:not(:empty)::before{content:none}}
+
+.category-layout{
+ display:grid;
+ grid-template-columns:minmax(105px,14%) minmax(0,1fr);
+ align-items:start;
+ gap:clamp(24px,4vw,64px);
+ width:min(88%,1450px);
+ margin:0 auto;
+ padding:88px 0 48px;
+ min-height:100svh;
+}
+.project-sidebar h1{margin:0 0 16px;font-size:24px;font-weight:800;letter-spacing:.09em;line-height:1}
+.project-sidebar h1:focus{outline:none}
+.category-layout #detail{min-height:0;padding:0}
+.category-layout .detail-layout{width:100%}
+
+html:has(#lightbox[open]){overscroll-behavior:none}
+#lightbox[open]{display:block;overflow:hidden;overscroll-behavior:none}
+.lightbox-viewer{
+ display:flex;
+ width:100%;
+ height:100%;
+ overflow:auto;
+ overscroll-behavior:none;
+ touch-action:none;
+ user-select:none;
+}
+.lightbox-viewer img{
+ display:block;
+ flex:none;
+ margin:auto;
+ max-width:98%;
+ max-height:98%;
+ object-fit:contain;
+ cursor:zoom-in;
+}
+.lightbox-viewer img:focus-visible{outline-offset:-3px}
+.lightbox-viewer.zoomed{--photo-pan-gutter:clamp(24px,7vw,80px)}
+.lightbox-viewer.zoomed img{
+ margin-block:calc(var(--photo-vertical-centering, 0px) + var(--photo-pan-gutter));
+ width:var(--zoomed-photo-width);
+ height:var(--zoomed-photo-height);
+ max-width:none;
+ max-height:none;
+ cursor:grab;
+ user-select:none;
+}
+.lightbox-viewer.zoomed::before,
+.lightbox-viewer.zoomed::after{
+ content:"";
+ flex:0 0 calc(max(0px,(100% - var(--zoomed-photo-width, 100%))/2) + var(--photo-pan-gutter));
+}
+.lightbox-viewer.panning img{cursor:grabbing}
+.lightbox-controls{
+ position:absolute;
+ z-index:1;
+ top:max(12px,env(safe-area-inset-top));
+ right:max(12px,env(safe-area-inset-right));
+ display:flex;
+ gap:8px;
+}
+.lightbox-controls button{min-height:44px;padding:0 8px;background:transparent;text-shadow:0 1px 3px #000}
+.lightbox-controls button:hover{text-decoration:underline;text-underline-offset:.3em}
+
+#contact{margin-left:auto}
+#homeLink{padding:0;letter-spacing:inherit}
+.category-projects,.project-photos{display:grid;gap:clamp(24px,4vw,64px)}
+.project-card{
+ display:grid;
+ grid-template-columns:minmax(100px,16%) minmax(0,1fr);
+ gap:clamp(16px,3vw,44px);
+ align-items:start;
+ width:100%;
+ background:none;
+ border:0;
+ padding:0;
+ text-align:left;
+}
+.project-card .project-card-title{font-size:18px;line-height:1;overflow-wrap:anywhere}
+.project-card:hover .project-card-title{text-decoration:underline;text-underline-offset:.3em}
+
+.project-photo{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.category-layout .detail-layout{
+ grid-template-columns:minmax(100px,16%) minmax(0,1fr);
+ grid-template-areas:"info photos" ". navigation";
+ align-items:start;
+ gap:clamp(16px,3vw,44px);
+}
+.project-photos{grid-area:photos;min-width:0}
+.category-layout .info{grid-area:info}
+@media(max-width:700px){
+ .category-layout{grid-template-columns:minmax(0,1fr);width:90%;padding-top:74px}
+ .category-layout .detail-layout{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"info" "photos" "navigation";
+ }
+ .project-card{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+
+.project-cover{position:relative;display:block;overflow:hidden;padding:0}
+.project-overlay{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ padding:16px;
+ background:rgb(255 255 255 / 80%);
+ color:#414141;
+ font-size:clamp(12px,1.5vw,18px);
+ text-align:center;
+ line-height:1.35;
+ opacity:0;
+ transition:opacity .3s ease;
+ pointer-events:none;
+}
+.project-overlay .project-more{
+ margin-top:8px;
+ color:#555;
+ font-size:14px;
+ font-weight:700;
+ text-decoration:underline;
+ text-underline-offset:.3em;
+}
+.project-overlay strong{color:#202020;font-size:18px;letter-spacing:.04em}
+.project-card:focus-visible .project-overlay{opacity:1}
+@media(hover:hover){.project-cover:hover .project-overlay{opacity:1}}
+
+.gallery-image{
+ display:block;
+ width:100%;
+ height:auto;
+}
+
+.contact-open header{display:none}
+.contact-stage{
+ display:grid;
+ min-height:100svh;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto 1fr;
+ align-items:start;
+ gap:20px;
+ padding:4svh max(14px,2.4vw) 0;
+ background:#fff;
+ color:#171717;
+}
+.contact-intro{display:grid;gap:40px;justify-self:start;text-align:left;font-size:10pt;line-height:1.5}
+.contact-intro h1{margin:0;font-size:inherit;font-weight:800}
+.contact-intro h1:focus{outline:none}
+.contact-intro button{padding:0;letter-spacing:inherit;text-align:left}
+.contact-intro button:focus-visible{outline-color:#171717}
+.contact-work,.contact-links{display:grid;justify-items:start;row-gap:10px;font-style:normal}
+.contact-intro a{width:fit-content;color:inherit;text-decoration:none;text-underline-offset:2px;overflow-wrap:anywhere}
+.contact-intro a:hover{text-decoration:underline}
+.contact-print{
+ align-self:end;
+ justify-self:center;
+ width:min(33.6svh,max(102.4px,17.28vw));
+ margin:0;
+}
+.contact-print img{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover}
+@media(max-width:700px){
+ .contact-print{width:min(100%,80.64svh,max(245.76px,41.472vw))}
+}
+.category-layout .info .eyebrow{line-height:1}
+html,#thumbnailDialog,.lightbox-viewer{scrollbar-width:none}
+html::-webkit-scrollbar,#thumbnailDialog::-webkit-scrollbar,
+.lightbox-viewer::-webkit-scrollbar{display:none}
+@media(max-width:700px){
+ .category-layout.project-detail{gap:12px}
+ .project-detail .project-sidebar h1{margin-bottom:0}
+}
+#showThumbnails{
+ position:fixed;
+ bottom:max(18px,env(safe-area-inset-bottom));
+ left:max(18px,env(safe-area-inset-left));
+ z-index:11;
+ display:grid;
+ place-items:center;
+ width:44px;
+ height:44px;
+ padding:0;
+ background:#171717e6;
+ border:1px solid #ffffff70;
+ border-radius:50%;
+ font-size:23px;
+ line-height:1;
+}
+#showThumbnails:hover{background:#363636}
+#thumbnailDialog{overflow:auto;overscroll-behavior:contain}
+.thumbnail-view{
+ width:100%;
+ padding:0 0 20px;
+}
+.thumbnail-header{
+ position:sticky;
+ top:0;
+ z-index:1;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:16px;
+ padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right))
+  12px max(16px,env(safe-area-inset-left));
+ background:#111;
+}
+.thumbnail-header h2{font-size:18px;margin:0;overflow-wrap:anywhere}
+.thumbnail-header button{min-height:44px;flex-shrink:0;padding:0 8px}
+.thumbnail-header button:hover{text-decoration:underline;text-underline-offset:.3em}
+.thumbnail-grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ align-items:start;
+ gap:clamp(8px,1vw,16px);
+ padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));
+}
+.thumbnail-tile{
+ min-width:0;
+ display:block;
+ padding:0;
+ border:0;
+ background:none;
+ cursor:zoom-in;
+}
+.thumbnail-tile:hover img{opacity:.82}
+.thumbnail-tile:focus-visible{outline-offset:1px}
+
+.detail-layout .detail-bottom{grid-column:1;margin:0}
+.category-layout .detail-layout .detail-bottom{grid-area:navigation}
+.detail-bottom .plain{padding:10px 5px;font-size:11px;letter-spacing:1px}
+.detail-bottom .plain:hover{text-decoration:underline;text-underline-offset:.3em}
+
+.project-photo{scroll-margin-top:72px}
+.photo-rail{
+ position:fixed;
+ z-index:11;
+ right:max(8px,env(safe-area-inset-right));
+ top:50%;
+ transform:translateY(-50%);
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ padding:4px;
+ max-height:calc(100svh - 120px);
+ overflow:auto;
+ scrollbar-width:none;
+}
+.photo-rail::-webkit-scrollbar{display:none}
+.photo-preview{
+ flex:none;
+ width:clamp(62.4px,5.2vw,83.2px);
+ aspect-ratio:1;
+ border:0;
+ padding:0;
+ background:none;
+ opacity:.5;
+ outline-offset:2px;
+}
+.photo-preview img{display:block;width:100%;height:100%;object-fit:contain}
+.photo-preview:hover,.photo-preview:focus-visible,.photo-preview[aria-current="true"]{opacity:1}
+.photo-preview[aria-current="true"]{outline:1px solid #fff}
+@media(max-width:900px),(max-height:450px){
+ .photo-rail{
+  top:auto;
+  bottom:max(14px,env(safe-area-inset-bottom));
+  left:72px;
+  max-height:none;
+  flex-direction:row;
+  justify-content:safe flex-end;
+  transform:none;
+ }
+ .photo-preview{width:clamp(57.2px,calc((100vw - 128px) * .26),70.2px)}
+ .category-layout:has(#detail:not([hidden])){padding-bottom:104px}
+}
+.info h1,.project-card-title,.project-overlay strong,.thumbnail-header h2{font-weight:600}
+</style>
+</head>
+<body>
+<header><button class="plain" id="backHome" type="button" hidden>HOME</button><small class="site-brand"><button class="plain" id="homeLink" type="button"><b>HODU PHOTOGRAPHY</b></button><span id="workYears"></span></small><button class="plain" id="contact" type="button">CONTACT</button></header>
+<main>
+<section id="home" class="stage"><div class="home-grid" id="homeGrid"></div><p class="guide">HOVER · CLICK · EXPLORE</p></section>
+<section id="contactPage" class="contact-stage" aria-labelledby="contactTitle" hidden>
+ <div class="contact-intro">
+  <h1 id="contactTitle" tabindex="-1"><button class="plain" id="contactHome" type="button">HODU PHOTOGRAPHY</button></h1>
+  <nav class="contact-work" aria-label="Selected Work">
+   <span>Selected Work</span>
+   <a href="#/projects/event">Event</a>
+   <a href="#/projects/snap">Snap</a>
+   <a href="#/projects/product-space">Product &amp; Space</a>
+  </nav>
+  <address class="contact-links">
+   <a href="mailto:qkrwlgh0617@gmail.com">qkrwlgh0617@gmail.com</a>
+   <a href="https://www.instagram.com/jiho1787/">@jiho1787</a>
+   <a href="sms:+821065188792">010-6518-8792</a>
+  </address>
+ </div>
+ <figure class="contact-print"><img src="images/cover/people.jpg" alt="" loading="lazy"></figure>
+</section>
+<div id="categoryLayout" class="category-layout" hidden>
+<nav class="project-sidebar" aria-labelledby="categoryTitle">
+ <h1 id="categoryTitle" tabindex="-1"></h1>
+</nav>
+<div class="category-content">
+ <section id="projects" aria-labelledby="categoryTitle" hidden>
+  <div class="category-projects" id="categoryProjects"></div>
+ </section>
+<section id="detail" class="stage" hidden><div class="detail-layout"><div class="project-photos" id="projectPhotos"></div><aside class="info"><div class="eyebrow" id="detailCategory"></div><h1 id="projectTitle" tabindex="-1"></h1><dl><dt>DATE</dt><dd id="projectDate"></dd><dt>LOCATION</dt><dd id="projectLocation"></dd></dl></aside><div class="bottom detail-bottom"><button class="plain" id="backProjects">← PROJECTS</button><button class="plain" id="nextProject">NEXT PROJECT →</button></div></div></section>
+</div>
+</div>
+</main>
+<nav class="photo-rail" id="photoRail" aria-label="프로젝트 사진 미리보기" hidden></nav>
+<button id="showThumbnails" type="button" aria-label="프로젝트 사진 한눈에 보기" aria-haspopup="dialog" hidden>
+ <span aria-hidden="true">▦</span>
+</button>
+<dialog id="thumbnailDialog" aria-labelledby="thumbnailTitle">
+ <div class="thumbnail-view">
+  <div class="thumbnail-header">
+   <h2 id="thumbnailTitle"></h2>
+   <button class="plain" id="closeThumbnails" type="button" autofocus>Back</button>
+  </div>
+  <div class="thumbnail-grid" id="thumbnailGrid"></div>
+ </div>
+</dialog>
+<dialog id="lightbox" aria-label="사진 확대 보기">
+ <div class="lightbox-controls">
+  <button class="plain" id="zoomOut" type="button" aria-label="사진 축소">−</button>
+  <button class="plain" id="zoomIn" type="button" aria-label="사진 확대">+</button>
+  <button class="plain" id="closeLightbox" type="button" autofocus>Back</button>
+ </div>
+ <div class="lightbox-viewer" id="lightboxViewer" tabindex="0" aria-label="확대 사진 영역">
+  <img id="largePhoto" alt="" draggable="false" role="button" tabindex="0" aria-pressed="false">
+ </div>
+</dialog>
+<script>
+// ===== 여기에서 프로젝트 정보를 수정하세요 =====
+// projects에 프로젝트를, photos에 사진 경로를 추가하세요. URL에 사용되는 id는 각 목록에서 고유해야 합니다.
+const categories = [
+ {id:'event',name:'EVENT',color:'#565656',cover:'images/event.jpg',projects:[
+  {id:'event-03',title:'현대 글로비스 럭비단 가족행사',date:'2026-12-05',location:'성수 현대 글로비스',description:'성수 현대 글로비스에서 열린 럭비단 가족행사를 기록했습니다.',photos:[
+   'images/현대글로비스/261206_JIO_1.jpg',
+   'images/현대글로비스/261206_JIO_2.jpg',
+   'images/현대글로비스/261206_JIO_3.jpg',
+   'images/현대글로비스/261206_JIO_4.jpg'
+  ]},
+  {id:'event-01',title:'사회연대경제박람회',date:'2026-11-27',endDate:'2026-11-28',location:'킨텍스',description:'킨텍스에서 열린 사회연대경제박람회를 기록했습니다.',photos:[
+   'images/event-261127/261127_JIO_01.jpg',
+   'images/event-261127/261127_JIO_02.jpg',
+   'images/event-261127/261127_JIO_03.jpg',
+   'images/event-261127/261127_JIO_04.jpg',
+   'images/event-261127/261127_JIO_05.jpg',
+   'images/event-261127/261127_JIO_06.jpg',
+   'images/event-261127/261128_JIO_1.jpg',
+   'images/event-261127/261128_JIO_2.jpg'
+  ]},
+  {id:'event-02',title:'NIPA 통합성과 보고회',date:'2026-11-26',location:'서울 라움',description:'NIPA 통합성과 보고회에서 사업 성과를 공유하는 현장을 기록했습니다.',photos:[
+   'images/event-261126/261126_JIO_1.jpg',
+   'images/event-261126/261126_JIO_2.jpg',
+   'images/event-261126/261126_JIO_3.jpg',
+   'images/event-261126/261126_JIO_4.jpg',
+   'images/event-261126/261126_JIO_5.jpg'
+  ]},
+  {id:'event-04',title:'로보월드',date:'2026-11-04',endDate:'2026-11-06',location:'킨텍스',description:'킨텍스에서 열린 로보월드를 기록했습니다.',photos:[
+   'images/로보월드/261206_JIO_1.jpg',
+   'images/로보월드/261206_JIO_02.jpg',
+   'images/로보월드/261206_JIO_3.jpg',
+   'images/로보월드/261206_JIO_4.jpg',
+   'images/로보월드/261206_JIO_05.jpg'
+  ]},
+  {id:'event-05',title:'안동 인문학 컨퍼런스',date:'2026-10-29',endDate:'2026-10-31',location:'안동',description:'안동에서 열린 인문학 컨퍼런스를 기록했습니다.',photos:[
+   'images/안동 인문학 컨퍼런스/01.jpg',
+   'images/안동 인문학 컨퍼런스/02.jpg',
+   'images/안동 인문학 컨퍼런스/03.jpg',
+   'images/안동 인문학 컨퍼런스/04.jpg',
+   'images/안동 인문학 컨퍼런스/05.jpg'
+  ]},
+  {id:'event-06',title:'홍대 산업디자인 2024 졸업전시',date:'2024-11-27',location:'홍익대학교',description:'홍익대학교에서 열린 산업디자인 졸업전시를 기록했습니다.',photos:[
+   'images/241127_홍대산업디자인졸업전시촬영/01.jpg',
+   'images/241127_홍대산업디자인졸업전시촬영/02.jpg',
+   'images/241127_홍대산업디자인졸업전시촬영/03.jpg',
+   'images/241127_홍대산업디자인졸업전시촬영/04.jpg',
+   'images/241127_홍대산업디자인졸업전시촬영/05.jpg'
+  ]},
+  {id:'event-07',title:'요가클래스',date:'2026-11-14',location:'동대문',description:'동대문에서 열린 요가클래스를 기록했습니다.',photos:[
+   'images/동대문_요가클래스_261114/01.jpg',
+   'images/동대문_요가클래스_261114/02.jpg',
+   'images/동대문_요가클래스_261114/03.jpg',
+   'images/동대문_요가클래스_261114/04.jpg',
+   'images/동대문_요가클래스_261114/05.jpg',
+   'images/동대문_요가클래스_261114/06.jpg'
+  ]},
+  {id:'event-08',title:'일본 아웃리치',date:'2023-08-09',endDate:'2023-08-16',location:'일본 후쿠이&교토',description:'일본 후쿠이와 교토에서의 아웃리치를 기록했습니다.',photos:[
+   'images/일본 아웃리치_230809_일본후쿠이/01.jpg',
+   'images/일본 아웃리치_230809_일본후쿠이/02.jpg',
+   'images/일본 아웃리치_230809_일본후쿠이/03.jpg',
+   'images/일본 아웃리치_230809_일본후쿠이/04.jpg',
+   'images/일본 아웃리치_230809_일본후쿠이/05.jpg',
+   'images/일본 아웃리치_230809_일본후쿠이/06.jpg'
+  ]},
+  {id:'event-10',title:'사랑의 쌀나눔',date:'2025-12-07',location:'미상',description:'사랑의 쌀나눔 행사 현장을 기록했습니다.',photos:[
+   'images/사랑의 쌀나눔 251207/251207_사랑애나눔_73.jpg',
+   'images/사랑의 쌀나눔 251207/251207_사랑애나눔_132.jpg'
+  ]}
+ ]},
+ {id:'snap',name:'SNAP',color:'#363636',cover:'images/줄불놀이/261029_JIO_6.jpg',projects:[
+  {id:'nature-02',title:'줄불놀이',date:'2026-10-31',location:'하회마을',description:'하회마을에서 열린 줄불놀이를 기록했습니다.',photos:[
+   'images/줄불놀이/261029_JIO_6.jpg',
+   'images/줄불놀이/261029_JIO_7.jpg'
+  ]},
+  {id:'snap-01',title:'선유도 공원',date:'2025-04-07',location:'선유도 공원',description:'선유도 공원에서 찍은 스냅 사진입니다.',photos:[
+   'images/스냅_선유도 공원 250407/001.jpg',
+   'images/스냅_선유도 공원 250407/002.jpg',
+   'images/스냅_선유도 공원 250407/003.jpg',
+   'images/스냅_선유도 공원 250407/004.jpg',
+   'images/스냅_선유도 공원 250407/005.jpg',
+   'images/스냅_선유도 공원 250407/006.jpg',
+   'images/스냅_선유도 공원 250407/007.jpg',
+   'images/스냅_선유도 공원 250407/008.jpg'
+  ]},
+  {id:'snap-02',title:'눈 스냅',date:'2025-01-29',location:'미상',description:'눈 내린 날의 풍경을 담았습니다.',photos:['images/눈_스냅_250129/01.jpg']},
+  {id:'snap-03',title:'결혼 스냅',date:'2024-11-23',location:'한강공원',description:'한강공원에서 촬영한 결혼 스냅입니다.',photos:[
+   'images/스냅_241123_결혼스냅촬영_장소한강/01.jpg',
+   'images/스냅_241123_결혼스냅촬영_장소한강/02.jpg',
+   'images/스냅_241123_결혼스냅촬영_장소한강/03.jpg',
+   'images/스냅_241123_결혼스냅촬영_장소한강/04.jpg'
+  ]},
+  {id:'snap-04',title:'香格里拉',date:'2023-11-21',location:'중국 샹그릴라',description:'香格里拉에서 찍은 스냅 사진입니다.',photos:[
+   'images/231121_샹그릴라/01.jpg',
+   'images/231121_샹그릴라/02.jpg',
+   'images/231121_샹그릴라/03.jpg',
+   'images/231121_샹그릴라/04.jpg'
+  ]},
+  {id:'snap-05',title:'大理',date:'2023-11-18',location:'중국 다리',description:'大理에서 찍은 스냅 사진입니다.',photos:[
+   'images/大理——231118/01.JPG',
+   'images/大理——231118/02.JPG',
+   'images/大理——231118/03.JPG',
+   'images/大理——231118/04.JPG',
+   'images/大理——231118/05.JPG',
+   'images/大理——231118/06.JPG'
+  ]},
+  {id:'snap-06',title:'丽江',date:'2023-11-20',location:'중국 리장',description:'丽江에서 찍은 옥룡설산 스냅입니다.',photos:[
+   'images/옥룡설산 스냅 23 11 18-20/01.JPG',
+   'images/옥룡설산 스냅 23 11 18-20/02.JPG',
+   'images/옥룡설산 스냅 23 11 18-20/03.JPG',
+   'images/옥룡설산 스냅 23 11 18-20/04.JPG',
+   'images/옥룡설산 스냅 23 11 18-20/05.JPG'
+  ]},
+  {id:'snap-08',title:'웨딩스냅',date:'2023-02-08',location:'미상',description:'웨딩 스냅을 촬영했습니다.',photos:[
+   'images/웨딩_230208/01.jpg',
+   'images/웨딩_230208/02.jpg',
+   'images/웨딩_230208/03.jpg',
+   'images/웨딩_230208/04.jpg'
+  ]},
+  {id:'snap-09',title:'梅里雪山',date:'2023-12-25',location:'중국 메이리 설산',description:'梅里雪山의 풍경을 담았습니다.',photos:[
+   'images/梅里雪山——231225/01.JPG',
+   'images/梅里雪山——231225/02.JPG',
+   'images/梅里雪山——231225/03.JPG',
+   'images/梅里雪山——231225/04.JPG'
+  ]},
+  {id:'snap-10',title:'안나푸르나',date:'2024-01-11',endDate:'2024-01-19',location:'네팔 안나푸르나 산맥',description:'네팔 안나푸르나 산맥의 풍경을 담았습니다.',photos:[
+   'images/네팔/01.JPG',
+   'images/네팔/02.JPG',
+   'images/네팔/03.JPG',
+   'images/네팔/04.JPG'
+  ]},
+  {id:'snap-11',title:'茶卡盐湖',date:'2026-08-22',location:'중국 차카염호',description:'차카염호의 풍경을 담았습니다.',photos:[
+   'images/茶卡盐湖/01.jpg',
+   'images/茶卡盐湖/02.jpg'
+  ]},
+  {id:'snap-12',title:'敦煌',date:'2026-08-25',location:'중국 둔황',description:'둔황에서 찍은 스냅 사진입니다.',photos:[
+   'images/敦煌/01.jpg',
+   'images/敦煌/02.jpg',
+   'images/敦煌/03.jpg',
+   'images/敦煌/04.jpg'
+  ]},
+  {id:'snap-13',title:'路',date:'2026-08-21',endDate:'2026-08-25',location:'중국',description:'중국을 여행하며 길 위에서 찍은 사진입니다.',photos:[
+   'images/路/01.jpg',
+   'images/路/02.jpg',
+   'images/路/03.jpg',
+   'images/路/04.jpg'
+  ]},
+  {id:'snap-14',title:'青海湖',date:'2026-08-21',location:'중국 칭하이호',description:'칭하이호의 풍경을 담았습니다.',photos:[
+   'images/青海湖/01.jpg',
+   'images/青海湖/02.jpg',
+   'images/青海湖/03.jpg',
+   'images/青海湖/04.jpg'
+  ]}
+ ]},
+ {id:'product-space',name:'PRODUCT & SPACE',color:'#dfc34b',cover:'images/product.jpg',projects:[
+  {id:'product-02',title:'KEEK',date:'2026-11-23',location:'성수',description:'성수에서 KEEK 제품을 촬영했습니다.',photos:[
+   'images/261123_KEEK/261123_JIO_1.jpg',
+   'images/261123_KEEK/261123_JIO_2.jpg',
+   'images/261123_KEEK/261123_JIO_3.jpg',
+   'images/261123_KEEK/261123_JIO_4.jpg',
+   'images/261123_KEEK/261123_JIO_5.jpg'
+  ]},
+  {id:'product-03',title:'맘에온',date:'2025-06-18',location:'미상',description:'맘에온 제품을 촬영했습니다.',photos:[
+   'images/제품_맘에온_250618/01.jpg',
+   'images/제품_맘에온_250618/02.jpg',
+   'images/제품_맘에온_250618/03.jpg'
+  ]},
+  {id:'product-04',title:'elecle',date:'2025-06-15',location:'미상',description:'일렉클 제품을 촬영했습니다.',photos:[
+   'images/제품_elecle_0615/01.jpg',
+   'images/제품_elecle_0615/02.jpg',
+   'images/제품_elecle_0615/03.jpg',
+   'images/제품_elecle_0615/04.jpg'
+  ]},
+  {id:'product-05',title:'beniti',date:'2023-10-06',location:'홍익대학교',description:'홍익대학교 졸업전시에서 beniti를 촬영했습니다.',photos:[
+   'images/BLENITI/01.jpg',
+   'images/BLENITI/02.JPG',
+   'images/BLENITI/03.JPG'
+  ]},
+  {id:'space-02',title:'부천 소풍스파',date:'2026-06-29',location:'부천 소풍스파',description:'부천 소풍스파의 공간을 담았습니다.',photos:[
+   'images/부천 소풍스파/01.jpg',
+   'images/부천 소풍스파/02.jpg',
+   'images/부천 소풍스파/03.jpg',
+   'images/부천 소풍스파/04.jpg'
+  ]},
+  {id:'space-03',title:'매머드커피 매장 촬영',date:'2026-11-18',endDate:'2026-11-19',location:'공릉, 후암시장',description:'공릉과 후암시장의 매머드커피 매장 공간을 담았습니다.',photos:[
+   'images/매머드커피매장 촬영/01.jpg',
+   'images/매머드커피매장 촬영/02.jpg',
+   'images/매머드커피매장 촬영/03.jpg',
+   'images/매머드커피매장 촬영/04.jpg',
+   'images/매머드커피매장 촬영/05.jpg'
+  ]}
+ ]}
+];
+
+function sortProjects(category){
+ category.projects.sort((first, second) => second.date.localeCompare(first.date));
+}
+
+for(const category of categories){
+ // 촬영일이 같은 프로젝트는 나중에 등록한 순서부터 표시합니다.
+ category.projects.reverse();
+ sortProjects(category);
+}
+
+// ===== 아래는 화면 및 인터랙션 코드 =====
+const $=id=>document.getElementById(id);
+let categoryIndex=0,projectIndex=0,photoIndex=0,screen='home',colorVersion=0;
+let backgroundPhoto;
+// 원본을 축소해 계산한 색입니다. 파일을 직접 열 때도 같은 색을 사용합니다.
+const photoColors = {
+ 'images/event.jpg': '#5c5c5c',
+ 'images/product.jpg': '#403b37',
+ 'images/space.jpg': '#403a3b'
+};
+const colorCache=new Map();
+function setBackground(color){document.documentElement.style.setProperty('--bg',color)}
+// 사진을 작은 캔버스에 그린 뒤 픽셀 RGB 평균을 구합니다.
+// 흰색 텍스트가 잘 보이도록 평균색의 밝기를 제한합니다.
+function averageColor(url){
+ if(colorCache.has(url))return colorCache.get(url);
+ const result=new Promise(resolve=>{
+  const image=new Image();
+  image.onload=()=>{try{
+   const canvas=document.createElement('canvas');canvas.width=32;canvas.height=32;
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,32,32);
+   const pixels=ctx.getImageData(0,0,32,32).data;let r=0,g=0,b=0,n=0;
+   for(let i=0;i<pixels.length;i+=4){const a=pixels[i+3]/255;r+=pixels[i]*a;g+=pixels[i+1]*a;b+=pixels[i+2]*a;n+=a;}
+   if(!n)return resolve('#18161b');
+   const rgb=[r/n,g/n,b/n];const max=Math.max(...rgb);const factor=Math.min(.65,105/Math.max(max,1));
+   resolve('rgb('+rgb.map(v=>Math.round(v*factor)).join(',')+')');
+  }catch(e){resolve('#18161b')}};
+  image.onerror=()=>resolve('#18161b');image.src=url;
+ });colorCache.set(url,result);return result;
+}
+async function photoBackground(url){
+ if(url === backgroundPhoto) return;
+ backgroundPhoto = url;
+ const version = ++colorVersion;
+ const color = photoColors[url] ?? await averageColor(displayPhotoUrl(url, 'thumb'));
+ if(version === colorVersion) setBackground(color);
+}
+function show(id){
+ projectPhotoObserver?.disconnect();
+ screen = id;
+ backgroundPhoto = undefined;
+ document.documentElement.classList.toggle('contact-open', id === 'contactPage');
+ ++colorVersion;
+ const inGallery = id === 'projects' || id === 'detail';
+ $('backHome').hidden = !inGallery;
+ $('categoryLayout').hidden = !inGallery;
+ $('categoryLayout').classList.toggle('project-detail', id === 'detail');
+ $('showThumbnails').hidden = id !== 'detail';
+ $('photoRail').hidden = id !== 'detail';
+ ['home','projects','detail','contactPage'].forEach(name => { $(name).hidden = name !== id; });
+ window.scrollTo(0,0);
+}
+function projectDateLabel(project){
+ if(!project.date) return '촬영일 미상';
+ return project.endDate ? project.date + ' ~ ' + project.endDate : project.date;
+}
+
+function projectOverlay(project){
+ const overlay = document.createElement('span');
+ overlay.className = 'project-overlay';
+ overlay.setAttribute('aria-hidden', 'true');
+ const title = document.createElement('strong');
+ title.textContent = project.title;
+ const date = document.createElement(project.date && !project.endDate ? 'time' : 'span');
+ if(date.tagName === 'TIME') date.dateTime = project.date;
+ date.textContent = projectDateLabel(project);
+ const place = document.createElement('span');
+ place.textContent = project.location;
+ const more = document.createElement('span');
+ more.className = 'project-more';
+ more.textContent = '더보기';
+ overlay.append(title, date, place, more);
+ return overlay;
+}
+
+function categoryCard(imageUrl,color,title,callback){
+ const button=document.createElement('button');button.type='button';button.className='panel';button.style.backgroundColor=color;
+ const img=document.createElement('img');img.src=displayPhotoUrl(imageUrl, 'cover');img.decoding='async';img.alt='';img.onerror=()=>{img.hidden=true};
+ const label=document.createElement('div');label.className='label';const strong=document.createElement('strong');strong.textContent=title;label.append(strong);button.append(img,label);button.onclick=callback;return button;
+}
+function showWorkYears(projects){
+ const years = projects.map(project => project.date.match(/^\d{4}/)?.[0]).filter(Boolean);
+ $('workYears').textContent = [...new Set(years)].sort().join(' / ');
+}
+
+function renderHome(){
+ renderHomeCards();
+ show('home');
+ $('workYears').textContent = '';
+ setBackground('#000');
+}
+
+const imageSizes = {
+ 'images/사랑의 쌀나눔 251207/251207_사랑애나눔_73.jpg': [8256, 5504],
+ 'images/사랑의 쌀나눔 251207/251207_사랑애나눔_132.jpg': [8150, 4584],
+ 'images/茶卡盐湖/01.jpg': [5422, 8133],
+ 'images/茶卡盐湖/02.jpg': [8256, 5504],
+ 'images/敦煌/01.jpg': [5485, 8228],
+ 'images/敦煌/02.jpg': [5152, 7728],
+ 'images/敦煌/03.jpg': [5504, 8256],
+ 'images/敦煌/04.jpg': [5504, 8256],
+ 'images/路/01.jpg': [5430, 8145],
+ 'images/路/02.jpg': [5504, 8256],
+ 'images/路/03.jpg': [5340, 8010],
+ 'images/路/04.jpg': [4556, 6834],
+ 'images/青海湖/01.jpg': [5504, 8256],
+ 'images/青海湖/02.jpg': [5504, 8256],
+ 'images/青海湖/03.jpg': [5504, 8256],
+ 'images/青海湖/04.jpg': [8256, 5504],
+ 'images/네팔/01.JPG': [1620, 1080],
+ 'images/네팔/02.JPG': [1620, 1080],
+ 'images/네팔/03.JPG': [1620, 1080],
+ 'images/네팔/04.JPG': [5712, 4284],
+ 'images/梅里雪山——231225/01.JPG': [3991, 4989],
+ 'images/梅里雪山——231225/02.JPG': [6009, 3756],
+ 'images/梅里雪山——231225/03.JPG': [4016, 5020],
+ 'images/梅里雪山——231225/04.JPG': [6005, 3753],
+ 'images/BLENITI/01.jpg': [1920, 1080],
+ 'images/BLENITI/02.JPG': [3840, 2160],
+ 'images/BLENITI/03.JPG': [5876, 3923],
+ 'images/웨딩_230208/01.jpg': [6016, 4016],
+ 'images/웨딩_230208/02.jpg': [3889, 5826],
+ 'images/웨딩_230208/03.jpg': [5711, 3812],
+ 'images/웨딩_230208/04.jpg': [5896, 3936],
+ 'images/일본 아웃리치_230809_일본후쿠이/01.jpg': [5707, 3805],
+ 'images/일본 아웃리치_230809_일본후쿠이/02.jpg': [5373, 3706],
+ 'images/일본 아웃리치_230809_일본후쿠이/03.jpg': [3852, 5771],
+ 'images/일본 아웃리치_230809_일본후쿠이/04.jpg': [6016, 4016],
+ 'images/일본 아웃리치_230809_일본후쿠이/05.jpg': [6016, 4016],
+ 'images/일본 아웃리치_230809_일본후쿠이/06.jpg': [6016, 4016],
+ 'images/옥룡설산 스냅 23 11 18-20/01.JPG': [4016, 5020],
+ 'images/옥룡설산 스냅 23 11 18-20/02.JPG': [4016, 5020],
+ 'images/옥룡설산 스냅 23 11 18-20/03.JPG': [3806, 4757],
+ 'images/옥룡설산 스냅 23 11 18-20/04.JPG': [3966, 4958],
+ 'images/옥룡설산 스냅 23 11 18-20/05.JPG': [5946, 3345],
+ 'images/大理——231118/01.JPG': [3893, 4866],
+ 'images/大理——231118/02.JPG': [3622, 4527],
+ 'images/大理——231118/03.JPG': [5935, 3338],
+ 'images/大理——231118/04.JPG': [6016, 3384],
+ 'images/大理——231118/05.JPG': [6016, 3384],
+ 'images/大理——231118/06.JPG': [3773, 4716],
+ 'images/동대문_요가클래스_261114/01.jpg': [8256, 5504],
+ 'images/동대문_요가클래스_261114/02.jpg': [8256, 5504],
+ 'images/동대문_요가클래스_261114/03.jpg': [5504, 8256],
+ 'images/동대문_요가클래스_261114/04.jpg': [5504, 8256],
+ 'images/동대문_요가클래스_261114/05.jpg': [5235, 7853],
+ 'images/동대문_요가클래스_261114/06.jpg': [8205, 5470],
+ 'images/231121_샹그릴라/01.jpg': [6016, 3760],
+ 'images/231121_샹그릴라/02.jpg': [6016, 3760],
+ 'images/231121_샹그릴라/03.jpg': [6016, 3760],
+ 'images/231121_샹그릴라/04.jpg': [5856, 3660],
+ 'images/스냅_선유도 공원 250407/001.jpg': [8256, 5504],
+ 'images/스냅_선유도 공원 250407/002.jpg': [8135, 5423],
+ 'images/스냅_선유도 공원 250407/003.jpg': [7872, 5248],
+ 'images/스냅_선유도 공원 250407/004.jpg': [5504, 8256],
+ 'images/스냅_선유도 공원 250407/005.jpg': [8256, 5504],
+ 'images/스냅_선유도 공원 250407/006.jpg': [5151, 7727],
+ 'images/스냅_선유도 공원 250407/007.jpg': [5504, 8256],
+ 'images/스냅_선유도 공원 250407/008.jpg': [5491, 8237],
+ 'images/스냅_241123_결혼스냅촬영_장소한강/01.jpg': [8132, 5421],
+ 'images/스냅_241123_결혼스냅촬영_장소한강/02.jpg': [8256, 5504],
+ 'images/스냅_241123_결혼스냅촬영_장소한강/03.jpg': [5504, 8256],
+ 'images/스냅_241123_결혼스냅촬영_장소한강/04.jpg': [5504, 8256],
+ 'images/241127_홍대산업디자인졸업전시촬영/01.jpg': [7949, 5299],
+ 'images/241127_홍대산업디자인졸업전시촬영/02.jpg': [8256, 5504],
+ 'images/241127_홍대산업디자인졸업전시촬영/03.jpg': [8127, 5418],
+ 'images/241127_홍대산업디자인졸업전시촬영/04.jpg': [7552, 5035],
+ 'images/241127_홍대산업디자인졸업전시촬영/05.jpg': [8256, 5504],
+ 'images/눈_스냅_250129/01.jpg': [8088, 5392],
+ 'images/제품_elecle_0615/01.jpg': [5504, 8256],
+ 'images/제품_elecle_0615/02.jpg': [8256, 5504],
+ 'images/제품_elecle_0615/03.jpg': [5504, 8256],
+ 'images/제품_elecle_0615/04.jpg': [8069, 5379],
+ 'images/제품_맘에온_250618/01.jpg': [8149, 5433],
+ 'images/제품_맘에온_250618/02.jpg': [7795, 5197],
+ 'images/제품_맘에온_250618/03.jpg': [5429, 8143],
+ 'images/매머드커피매장 촬영/01.jpg': [8234, 5489],
+ 'images/매머드커피매장 촬영/02.jpg': [8256, 5504],
+ 'images/매머드커피매장 촬영/03.jpg': [3592, 5392],
+ 'images/매머드커피매장 촬영/04.jpg': [5392, 3592],
+ 'images/매머드커피매장 촬영/05.jpg': [5036, 7554],
+ 'images/부천 소풍스파/01.jpg': [5504, 8256],
+ 'images/부천 소풍스파/02.jpg': [8123, 5415],
+ 'images/부천 소풍스파/03.jpg': [8256, 5504],
+ 'images/부천 소풍스파/04.jpg': [8222, 5481],
+ 'images/안동 인문학 컨퍼런스/01.jpg': [8256, 5504],
+ 'images/안동 인문학 컨퍼런스/02.jpg': [8205, 5470],
+ 'images/안동 인문학 컨퍼런스/03.jpg': [8202, 5468],
+ 'images/안동 인문학 컨퍼런스/04.jpg': [8217, 5478],
+ 'images/안동 인문학 컨퍼런스/05.jpg': [8207, 5471],
+ 'images/줄불놀이/261029_JIO_6.jpg': [5504, 8256],
+ 'images/줄불놀이/261029_JIO_7.jpg': [8256, 5504],
+ 'images/로보월드/261206_JIO_1.jpg': [8004, 5336],
+ 'images/로보월드/261206_JIO_02.jpg': [5504, 8256],
+ 'images/로보월드/261206_JIO_3.jpg': [8256, 5504],
+ 'images/로보월드/261206_JIO_4.jpg': [8256, 5504],
+ 'images/로보월드/261206_JIO_05.jpg': [5504, 8256],
+ 'images/현대글로비스/261206_JIO_1.jpg': [7829, 5219],
+ 'images/현대글로비스/261206_JIO_2.jpg': [8056, 4532],
+ 'images/현대글로비스/261206_JIO_3.jpg': [8256, 5504],
+ 'images/현대글로비스/261206_JIO_4.jpg': [8256, 5504],
+ 'images/261123_KEEK/261123_JIO_1.jpg': [4775, 3181],
+ 'images/261123_KEEK/261123_JIO_2.jpg': [8256, 5504],
+ 'images/261123_KEEK/261123_JIO_3.jpg': [5504, 8256],
+ 'images/261123_KEEK/261123_JIO_4.jpg': [8039, 5359],
+ 'images/261123_KEEK/261123_JIO_5.jpg': [5504, 8256],
+ 'images/event-261127/261127_JIO_01.jpg': [8256, 5504],
+ 'images/event-261127/261127_JIO_02.jpg': [8256, 5504],
+ 'images/event-261127/261127_JIO_03.jpg': [8256, 5504],
+ 'images/event-261127/261127_JIO_04.jpg': [5504, 8256],
+ 'images/event-261127/261127_JIO_05.jpg': [7795, 5197],
+ 'images/event-261127/261127_JIO_06.jpg': [8256, 5504],
+ 'images/event-261127/261128_JIO_1.jpg': [8256, 5504],
+ 'images/event-261127/261128_JIO_2.jpg': [8256, 5504],
+ 'images/event-261126/261126_JIO_1.jpg': [8256, 5504],
+ 'images/event-261126/261126_JIO_2.jpg': [8256, 5504],
+ 'images/event-261126/261126_JIO_3.jpg': [8066, 5377],
+ 'images/event-261126/261126_JIO_4.jpg': [8162, 5441],
+ 'images/event-261126/261126_JIO_5.jpg': [7603, 5069],
+ 'images/event.jpg': [8256, 5504],
+ 'images/product.jpg': [5504, 8256],
+ 'images/space.jpg': [5504, 8256]
+};
+
+function displayPhotoUrl(url, size){
+ return imageSizes[url] ? 'images/' + size + '/' + url.slice('images/'.length) : url;
+}
+
+function setGalleryImage(image, url, size){
+ image.dataset.originalSrc = url;
+ const dimensions = imageSizes[url];
+ if(dimensions) [image.width, image.height] = dimensions;
+ image.src = displayPhotoUrl(url, size);
+}
+
+function createGalleryImage(url, alt, index, size = 'web'){
+ const image = document.createElement('img');
+ image.className = 'gallery-image';
+ image.alt = alt;
+ image.loading = index === 0 ? 'eager' : 'lazy';
+ image.decoding = 'async';
+ setGalleryImage(image, url, size);
+ return image;
+}
+
+function renderCategoryProjects(category){
+ $('categoryProjects').replaceChildren();
+ category.projects.forEach((project, index) => {
+  const row = document.createElement('button');
+  row.type = 'button';
+  row.className = 'project-card';
+  row.setAttribute('aria-label', project.title + ' 더보기');
+  const title = document.createElement('span');
+  title.className = 'project-card-title';
+  title.textContent = project.title;
+  const cover = document.createElement('span');
+  cover.className = 'project-cover';
+  row.onclick = () => navigate(categoryIndex, index);
+  cover.append(createGalleryImage(project.photos[0], '', index, 'cover'), projectOverlay(project));
+  row.append(title, cover);
+  $('categoryProjects').append(row);
+ });
+}
+
+const projectPhotoObserver = typeof IntersectionObserver === 'function'
+ ? new IntersectionObserver(entries => {
+  for(const entry of entries){
+   if(entry.isIntersecting && screen === 'detail' &&
+      entry.target.parentElement?.parentElement === $('projectPhotos')){
+    photoBackground(entry.target.dataset.originalSrc);
+    markPhotoPreview(Number(entry.target.dataset.photoIndex));
+   }
+  }
+ }, {rootMargin:'-30% 0px -55% 0px'}) : null;
+
+function renderProjectPhotos(project){
+ $('projectPhotos').replaceChildren();
+ const size = matchMedia('(max-width:700px)').matches ? 'cover' : 'web';
+ project.photos.forEach((url, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'project-photo';
+  const title = project.title + ' 사진 ' + (index + 1);
+  button.setAttribute('aria-label', title + ' 확대');
+  const image = createGalleryImage(url, title, index, size);
+  image.dataset.photoIndex = index;
+  button.onclick = () => openLightbox(image);
+  button.append(image);
+  $('projectPhotos').append(button);
+  projectPhotoObserver?.observe(image);
+ });
+ photoBackground(project.photos[0]);
+}
+
+function renderCategory(){
+ const category = categories[categoryIndex];
+ show('projects');
+ showWorkYears(category.projects);
+ renderCategoryProjects(category);
+ photoBackground(category.cover);
+}
+
+function markPhotoPreview(index){
+ const rail = $('photoRail');
+ if(index !== photoIndex) rail.children[photoIndex]?.removeAttribute('aria-current');
+ photoIndex = index;
+ const active = rail.children[index];
+ if(active && !active.hasAttribute('aria-current')) active.setAttribute('aria-current', 'true');
+}
+
+function renderPhotoPreviews(project){
+ const rail = $('photoRail');
+ rail.replaceChildren();
+ project.photos.forEach((url, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'photo-preview';
+  button.setAttribute('aria-label', (index + 1) + '번 사진 보기');
+  const image = document.createElement('img');
+  image.loading = 'lazy';
+  image.src = displayPhotoUrl(url, 'thumb');
+  image.alt = '';
+  image.decoding = 'async';
+  button.append(image);
+  button.onclick = () => {
+   selectPhoto(index);
+  };
+  rail.append(button);
+ });
+ markPhotoPreview(photoIndex);
+}
+
+function renderProject(){
+ const category = categories[categoryIndex];
+ const project = category.projects[projectIndex];
+ show('detail');
+ showWorkYears([project]);
+ $('detailCategory').textContent = category.name;
+ $('projectTitle').textContent = project.title;
+ $('projectDate').textContent = projectDateLabel(project);
+ $('projectLocation').textContent = project.location;
+ $('nextProject').hidden = category.projects.length < 2;
+ renderPhotoPreviews(project);
+ renderProjectPhotos(project);
+}
+
+function navigate(category = -1, project = -1){
+ const currentCategory = categories[category];
+ const currentProject = currentCategory?.projects[project];
+ const path = currentProject ? '#/projects/' + currentCategory.id + '/' + currentProject.id
+  : currentCategory ? '#/projects/' + currentCategory.id : '';
+ if(path !== location.hash){
+  history.pushState(null, '', location.pathname + location.search + path);
+ }
+ renderRoute(true);
+}
+
+function canonicalCategoryId(id){
+ if(id === 'product' || id === 'space') return 'product-space';
+ if(['people', 'travel', 'nature'].includes(id)) return 'snap';
+ return id;
+}
+
+function renderRoute(focus = false){
+ const match = location.hash.match(/^#\/projects\/([^/]+)(?:\/([^/]+))?$/);
+ if(match?.[1] === 'snap' && match[2] === 'snap-07'){
+  history.replaceState(null, '', '#/projects/event/event-08');
+  return renderRoute(focus);
+ }
+ if(match?.[1] === 'event' && match[2] === 'event-09'){
+  history.replaceState(null, '', '#/projects/product-space/product-05');
+  return renderRoute(focus);
+ }
+ const requestedCategory = match?.[1];
+ const categoryId = canonicalCategoryId(requestedCategory);
+ const category = categories.findIndex(item => item.id === categoryId);
+ let target = $('homeLink');
+ if(location.hash === '#/contact'){
+  show('contactPage');
+  $('workYears').textContent = '';
+  setBackground('#fff');
+  target = $('contactTitle');
+ }else if(category < 0){
+  renderHome();
+ }else{
+  categoryIndex = category;
+  $('categoryTitle').textContent = categories[category].name;
+  const projectId = match[2];
+  const project = categories[category].projects.findIndex(item => item.id === projectId);
+  if(project < 0){
+   renderCategory();
+   target = $('categoryTitle');
+  }else{
+   projectIndex = project;
+   photoIndex = 0;
+   renderProject();
+   target = $('projectTitle');
+  }
+ }
+ if(focus) target.focus({preventScroll:true});
+}
+
+function selectPhoto(index){
+ const button = $('projectPhotos').children[index];
+ if(!button) return;
+ button.scrollIntoView({block:'start', behavior:'auto'});
+ markPhotoPreview(index);
+ photoBackground(button.firstElementChild.dataset.originalSrc);
+}
+
+function renderHomeCards(){
+ const grid = $('homeGrid');
+ categories.forEach((category, index) => {
+  const latestProject = category.projects.find(project => project.photos.length);
+  const cover = latestProject?.photos[0] ?? category.cover;
+  const current = grid.children[index];
+  if(current?.dataset.cover === cover) return;
+  const card = categoryCard(cover, category.color, category.name, () => navigate(index));
+  card.dataset.cover = cover;
+  if(current) current.replaceWith(card);
+  else grid.append(card);
+ });
+}
+$('backHome').onclick = $('homeLink').onclick = $('contactHome').onclick = () => navigate();
+$('backProjects').onclick = () => navigate(categoryIndex);
+$('nextProject').onclick = () =>
+ navigate(categoryIndex, (projectIndex + 1) % categories[categoryIndex].projects.length);
+
+const viewer = $('lightboxViewer');
+const largePhoto = $('largePhoto');
+const zoomIn = $('zoomIn');
+const zoomOut = $('zoomOut');
+
+let pan = null;
+let didPan = false;
+
+let zoomScale = 1;
+let pinch = null;
+let pinching = false;
+let touchPan = null;
+let pendingPinch = null;
+let pinchFrame = null;
+
+function setLightboxZoom(scale, point, target = point){
+ if(scale > 1 && !largePhoto.naturalWidth) return;
+ const before = largePhoto.getBoundingClientRect();
+ const x = point?.clientX ?? before.left + before.width / 2;
+ const y = point?.clientY ?? before.top + before.height / 2;
+ const fractionX = before.width ? (x - before.left) / before.width : .5;
+ const fractionY = before.height ? (y - before.top) / before.height : .5;
+
+ zoomScale = scale;
+ zoomIn.disabled = scale >= 4 || !largePhoto.naturalWidth;
+ zoomOut.disabled = scale <= 1;
+ viewer.classList.toggle('zoomed', scale > 1);
+ largePhoto.setAttribute('aria-pressed', String(scale > 1));
+ if(scale === 1){
+  viewer.scrollTo(0, 0);
+  return;
+ }
+
+ const fit = Math.min(1, viewer.clientWidth * .98 / largePhoto.naturalWidth,
+  viewer.clientHeight * .98 / largePhoto.naturalHeight);
+ const width = largePhoto.naturalWidth * fit * scale;
+ const height = largePhoto.naturalHeight * fit * scale;
+ viewer.style.setProperty('--zoomed-photo-width', width + 'px');
+ viewer.style.setProperty('--zoomed-photo-height', height + 'px');
+ viewer.style.setProperty('--photo-vertical-centering', Math.max(0, (viewer.clientHeight - height) / 2) + 'px');
+ const after = largePhoto.getBoundingClientRect();
+ viewer.scrollBy(after.left + after.width * fractionX - (target?.clientX ?? x),
+  after.top + after.height * fractionY - (target?.clientY ?? y));
+}
+
+function pinchPosition(touches){
+ const [first, second] = touches;
+ return {
+  clientX: (first.clientX + second.clientX) / 2,
+  clientY: (first.clientY + second.clientY) / 2,
+  distance: Math.max(1, Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY))
+ };
+}
+
+viewer.addEventListener('touchstart', event => {
+ if(event.touches.length === 1){
+  touchPan = event.touches[0];
+  didPan = false;
+ }else if(event.touches.length === 2){
+  event.preventDefault();
+  touchPan = null;
+  pinching = true;
+  didPan = true;
+  pinch = {...pinchPosition(event.touches), scale:zoomScale};
+ }
+}, {passive:false});
+
+viewer.addEventListener('touchmove', event => {
+ if(pinch && event.touches.length === 2){
+  event.preventDefault();
+  pendingPinch = pinchPosition(event.touches);
+  if(pinchFrame === null) pinchFrame = requestAnimationFrame(applyPinch);
+  return;
+ }
+ if(!touchPan || event.touches.length !== 1) return;
+ const touch = event.touches[0];
+ const dx = touch.clientX - touchPan.clientX;
+ const dy = touch.clientY - touchPan.clientY;
+ if(!didPan && Math.hypot(dx, dy) < 5) return;
+ event.preventDefault();
+ didPan = true;
+ if(zoomScale > 1) viewer.scrollBy(-dx, -dy);
+ touchPan = touch;
+}, {passive:false});
+
+function applyPinch(){
+ pinchFrame = null;
+ const next = pendingPinch;
+ pendingPinch = null;
+ if(!pinch || !next || !$('lightbox').open) return;
+ const scale = Math.min(4, Math.max(1, pinch.scale * next.distance / pinch.distance));
+ setLightboxZoom(scale, pinch, next);
+ pinch = {...next, scale};
+}
+
+function endViewerTouch(event){
+ if((pinching || didPan) && event.cancelable) event.preventDefault();
+ if(pinchFrame !== null){
+  cancelAnimationFrame(pinchFrame);
+  applyPinch();
+ }
+ pinch = null;
+ touchPan = event.touches.length === 1 ? event.touches[0] : null;
+ if(event.touches.length === 0) pinching = false;
+}
+
+viewer.addEventListener('touchend', endViewerTouch, {passive:false});
+viewer.addEventListener('touchcancel', endViewerTouch, {passive:false});
+
+largePhoto.onpointerdown = event => {
+ didPan = false;
+ if(event.pointerType === 'touch' || event.button !== 0 || !viewer.classList.contains('zoomed')) return;
+ pan = {id:event.pointerId, x:event.clientX, y:event.clientY};
+ largePhoto.setPointerCapture(event.pointerId);
+};
+
+largePhoto.onpointermove = event => {
+ if(pan?.id !== event.pointerId) return;
+ const dx = event.clientX - pan.x;
+ const dy = event.clientY - pan.y;
+ if(!didPan && Math.hypot(dx, dy) < 5) return;
+
+ didPan = true;
+ viewer.classList.add('panning');
+ viewer.scrollBy(-dx, -dy);
+ pan.x = event.clientX;
+ pan.y = event.clientY;
+};
+
+largePhoto.onlostpointercapture = event => {
+ if(pan?.id !== event.pointerId) return;
+ pan = null;
+ viewer.classList.remove('panning');
+};
+
+largePhoto.onclick = event => {
+ if(event.detail && didPan) return;
+ const point = event.detail ? event : undefined;
+ setLightboxZoom(zoomScale > 1 ? 1 : 1.6, point);
+};
+largePhoto.onkeydown = event => {
+ if(!['Enter', ' '].includes(event.key)) return;
+ event.preventDefault();
+ if(!event.repeat) largePhoto.click();
+};
+
+zoomIn.onclick = () => setLightboxZoom(Math.min(4, zoomScale * 1.6));
+zoomOut.onclick = () => setLightboxZoom(Math.max(1, zoomScale / 1.6));
+largePhoto.onload = () => setLightboxZoom(zoomScale);
+window.addEventListener('resize', () => {
+ if($('lightbox').open) setLightboxZoom(zoomScale);
+});
+
+function openLightbox(image){
+ largePhoto.src = displayPhotoUrl(image.dataset.originalSrc, 'web');
+ largePhoto.alt = image.alt + ' 확대';
+ $('lightbox').showModal();
+ if(pinchFrame !== null) cancelAnimationFrame(pinchFrame);
+ pinchFrame = null;
+ pendingPinch = null;
+ pinch = null;
+ pinching = false;
+ touchPan = null;
+ didPan = false;
+ setLightboxZoom(1);
+}
+
+$('showThumbnails').onclick = () => {
+ const project = categories[categoryIndex].projects[projectIndex];
+ $('thumbnailTitle').textContent = project.title;
+ $('thumbnailGrid').replaceChildren();
+ project.photos.forEach((url, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'thumbnail-tile';
+  const title = project.title + ' 사진 ' + (index + 1);
+  button.setAttribute('aria-label', title + ' 확대');
+  const image = createGalleryImage(url, title, index, 'cover');
+  button.append(image);
+  button.onclick = () => openLightbox(image);
+  $('thumbnailGrid').append(button);
+ });
+ $('thumbnailDialog').showModal();
+ $('thumbnailDialog').scrollTop = 0;
+};
+$('closeThumbnails').onclick = () => $('thumbnailDialog').close();
+
+$('closeLightbox').onclick = () => $('lightbox').close();
+$('contact').onclick = () => {
+ if(location.hash !== '#/contact') history.pushState(null, '', '#/contact');
+ renderRoute(true);
+};
+
+document.addEventListener('keydown', event => {
+ if($('lightbox').open || $('thumbnailDialog').open) return;
+ if(event.key === 'Escape'){
+  if(screen === 'detail') navigate(categoryIndex);
+  else if(screen === 'projects' || screen === 'contactPage') navigate();
+ }
+ if(screen === 'detail' && ['ArrowLeft', 'ArrowRight'].includes(event.key)){
+  event.preventDefault();
+  selectPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+ }
+});
+window.addEventListener('hashchange', () => {
+ if($('lightbox').open) $('lightbox').close();
+ if($('thumbnailDialog').open) $('thumbnailDialog').close();
+ renderRoute(true);
+});
+renderRoute();
+
+
+</script>
+</body>
+</html>
