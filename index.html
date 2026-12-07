@@ -318,7 +318,8 @@ html::-webkit-scrollbar,#thumbnailDialog::-webkit-scrollbar,
    <span>Selected Work</span>
    <a href="#/projects/event">Event</a>
    <a href="#/projects/snap">Snap</a>
-   <a href="#/projects/product-space">Product &amp; Space</a>
+   <a href="#/projects/product">Product</a>
+   <a href="#/projects/space">Space</a>
   </nav>
   <address class="contact-links">
    <a href="mailto:qkrwlgh0617@gmail.com">qkrwlgh0617@gmail.com</a>
@@ -517,7 +518,7 @@ const categories = [
    'images/青海湖/04.jpg'
   ]}
  ]},
- {id:'product-space',name:'PRODUCT & SPACE',color:'#dfc34b',cover:'images/product.jpg',projects:[
+ {id:'product',name:'PRODUCT',color:'#dfc34b',cover:'images/product.jpg',projects:[
   {id:'product-02',title:'KEEK',date:'2026-11-23',location:'성수',description:'성수에서 KEEK 제품을 촬영했습니다.',photos:[
    'images/261123_KEEK/261123_JIO_1.jpg',
    'images/261123_KEEK/261123_JIO_2.jpg',
@@ -540,7 +541,9 @@ const categories = [
    'images/BLENITI/01.jpg',
    'images/BLENITI/02.JPG',
    'images/BLENITI/03.JPG'
-  ]},
+  ]}
+ ]},
+ {id:'space',name:'SPACE',color:'#83a4d5',cover:'images/space.jpg',projects:[
   {id:'space-02',title:'부천 소풍스파',date:'2026-06-29',location:'부천 소풍스파',description:'부천 소풍스파의 공간을 담았습니다.',photos:[
    'images/부천 소풍스파/01.jpg',
    'images/부천 소풍스파/02.jpg',
@@ -925,7 +928,7 @@ function navigate(category = -1, project = -1){
 }
 
 function canonicalCategoryId(id){
- if(id === 'product' || id === 'space') return 'product-space';
+ if(id === 'product-space') return 'product';
  if(['people', 'travel', 'nature'].includes(id)) return 'snap';
  return id;
 }
@@ -937,8 +940,15 @@ function renderRoute(focus = false){
   return renderRoute(focus);
  }
  if(match?.[1] === 'event' && match[2] === 'event-09'){
-  history.replaceState(null, '', '#/projects/product-space/product-05');
+  history.replaceState(null, '', '#/projects/product/product-05');
   return renderRoute(focus);
+ }
+ if(match?.[1] === 'product-space' && match[2]){
+  const destination = categories.find(category => category.projects.some(project => project.id === match[2]));
+  if(destination){
+   history.replaceState(null, '', '#/projects/' + destination.id + '/' + match[2]);
+   return renderRoute(focus);
+  }
  }
  const requestedCategory = match?.[1];
  const categoryId = canonicalCategoryId(requestedCategory);
@@ -1205,8 +1215,6 @@ window.addEventListener('hashchange', () => {
  renderRoute(true);
 });
 renderRoute();
-
-
 </script>
 </body>
 </html>
